@@ -1,16 +1,50 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Footer from '../components/Footer.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="探阅 Tanyue - 极简本地知识库搜索工具">
+  <Navbar />
+  <main>
+    <Hero />
+    <Features />
+    
+    <!-- 版本对比区 (简单示意) -->
+    <section id="pricing" style="padding: 100px 0; background: var(--bg-light);">
+      <div class="container" style="text-align: center;">
+        <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 16px;">选择适合你的版本</h2>
+        <p style="color: var(--text-sub); font-size: 18px; margin-bottom: 60px;">基础搜索免费，专业版为您提供更强大的 OCR 能力。</p>
+        
+        <div style="display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;">
+          <!-- 免费版 -->
+          <div style="background: #FFF; border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; width: 320px; text-align: left;">
+            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">免费版</h3>
+            <div style="font-size: 36px; font-weight: bold; margin-bottom: 24px;">¥0</div>
+            <ul style="list-style: none; color: var(--text-sub); margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px;">
+              <li>✓ 本地极速文档检索</li>
+              <li>✓ 支持 docx/pptx/pdf/txt</li>
+              <li>✓ 纯离线本地运行</li>
+            </ul>
+            <a href="#download" class="btn btn-outline" style="width: 100%;">立即下载</a>
+          </div>
+          
+          <!-- Pro版 -->
+          <div style="background: #FFF; border: 2px solid var(--primary); border-radius: 16px; padding: 40px; width: 320px; text-align: left; position: relative; box-shadow: 0 10px 30px rgba(37,99,235,0.1);">
+            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #FFF; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold;">推荐</div>
+            <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">Pro 版</h3>
+            <div style="font-size: 36px; font-weight: bold; margin-bottom: 24px;">联系定制</div>
+            <ul style="list-style: none; color: var(--text-sub); margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px;">
+              <li>✓ 包含免费版所有功能</li>
+              <li>✓ 解锁 OCR 文字识别</li>
+              <li>✓ 支持搜索图片/扫描件文字</li>
+            </ul>
+            <a href="mailto:cancms@163.com" class="btn" style="width: 100%;">邮件咨询</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

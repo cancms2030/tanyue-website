@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+import { Content as ThirdPartyContent } from '../content/third-party.md';
+---
+<Layout title="开源许可">
+  <Navbar />
+  
+  <main style="background: #FFF; min-height: calc(100vh - 64px - 200px); padding: 60px 0;">
+    <div class="container" style="max-width: 900px;">
+      
+      <!-- 顶部简短说明 -->
+      <div style="background: #F8F9FA; border: 1px solid var(--border-color); border-radius: 8px; padding: 24px; margin-bottom: 40px;">
+        <h1 style="font-size: 24px; font-weight: 600; margin-bottom: 12px;">第三方开源许可声明</h1>
+        <p style="font-size: 14px; color: var(--text-sub); line-height: 1.6;">
+          探阅 (Tanyue) 的诞生离不开开源社区的贡献。本页面列出了本软件所使用、包含或链接的所有第三方开源组件及其许可证原文。感谢所有开源作者的无私奉献。
+        </p>
+      </div>
+
+      <!-- 渲染 Markdown 内容 -->
+      <div class="markdown-body">
+        <ThirdPartyContent />
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+  .markdown-body {
+    line-height: 1.7;
+    color: var(--text-sub);
+    font-size: 14px;
+  }
+
+  /* ... 前面的 h1, h2, h3 样式保持不变 ... */
+  .markdown-body h1 { display: none; }
+  .markdown-body h2 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-top: 48px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+  .markdown-body h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-top: 24px; margin-bottom: 8px; }
+
+  /* 修改这里：专门针对 markdown 里的代码块 */
+  .markdown-body pre {
+    background: #F8F9FA !important; /* 强制覆盖深色背景 */
+    color: #202124 !important;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+  }
+
+  .markdown-body pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333 !important; /* 强制使用深色文字 */
+    white-space: pre-wrap !important; /* 保证长文本自动换行，不出现横向滚动条 */
+    word-break: break-all; /* 防止超长英文字符串把容器撑破 */
+  }
+</style>

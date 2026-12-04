@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+// 1. 导入 Markdown 文件
+// 注意：Astro 默认会将 md 转换为一个包含 Content 组件的模块
+import { Content as PrivacyContent } from '../content/privacy.md';
+---
+<Layout title="隐私说明">
+  <Navbar />
+  
+  <main style="background: #FFF; min-height: calc(100vh - 64px - 200px); padding: 80px 0;">
+    <div class="container" style="max-width: 800px;">
+      
+      <!-- 如果你在 md 文件顶部写了 frontmatter (比如 title)，可以通过 frontmatter 获取 -->
+      <!-- <h1 style="font-size: 32px; font-weight: bold; margin-bottom: 24px;">{frontmatter.title}</h1> -->
+
+      <!-- 2. 渲染 Markdown 内容 -->
+      <div class="markdown-body">
+        <PrivacyContent />
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+  /* 全局样式：美化 Markdown 渲染后的 HTML 标签 */
+  .markdown-body {
+    line-height: 1.8;
+    color: var(--text-main);
+    font-size: 15px;
+  }
+  
+  .markdown-body h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+
+  .markdown-body h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .markdown-body h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+
+  .markdown-body p {
+    margin-bottom: 16px;
+    color: var(--text-sub);
+  }
+
+  .markdown-body ul, .markdown-body ol {
+    margin-bottom: 16px;
+    padding-left: 24px;
+    color: var(--text-sub);
+  }
+
+  .markdown-body li {
+    margin-bottom: 8px;
+  }
+
+  .markdown-body strong {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  /* 针对代码块或行内代码的样式 */
+  .markdown-body code {
+    background: #F1F3F4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #D93025;
+  }
+</style>

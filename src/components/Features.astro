@@ -1,0 +1,83 @@
+---
+// 将原来的 icon 字符串改为了 SVG 的路径数据
+const features = [
+  { 
+    title: '极速检索', 
+    desc: '底层采用倒排索引与 Wails 引擎，海量文档毫秒级响应，高亮展示关键词。', 
+    // Zap (闪电) 图标路径
+    iconPath: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>' 
+  },
+  { 
+    title: '全格式支持', 
+    desc: '完美解析 Word (docx)、PPT (pptx)、PDF 及 TXT、Markdown 等纯文本格式。', 
+    // FileText (文档) 图标路径
+    iconPath: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>' 
+  },
+  { 
+    title: '纯本地运行', 
+    desc: '无需联网，无需注册。所有的索引建立与搜索全部在你的电脑本地完成，绝对保护隐私。', 
+    // Shield (盾牌/安全) 图标路径
+    iconPath: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path>' 
+  },
+  { 
+    title: '极简设计', 
+    desc: '没有花哨的按钮和多余的干扰。清爽的界面让你专注搜索，用完即走。', 
+    // Sparkles (星星/极简) 图标路径
+    iconPath: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path>' 
+  },
+  { 
+    title: '自定义存储', 
+    desc: '内置资料库管理功能，可以随意将索引数据库移动到 D 盘或其他空间充裕的磁盘。', 
+    // HardDrive (硬盘/存储) 图标路径
+    iconPath: '<line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" y1="16" x2="6.01" y2="16"></line><line x1="10" y1="16" x2="10.01" y2="16"></line>' 
+  },
+  { 
+    title: '中英双语', 
+    desc: '界面原生支持中文与英文切换，满足不同用户的使用习惯。', 
+    // Globe (地球/多语言) 图标路径
+    iconPath: '<circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>' 
+  },
+];
+---
+<section id="features" style="padding: 100px 0; background: #FFFFFF;">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 16px;">为什么选择探阅？</h2>
+      <p style="color: var(--text-sub); font-size: 18px;">化繁为简，只为你最需要的核心体验。</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+      {features.map((feature) => (
+        <div style="padding: 40px 32px; border: 1px solid var(--border-color); border-radius: 16px; transition: transform 0.2s, box-shadow 0.2s; background: #FFF;" class="feature-card">
+          
+          <!-- 新增：SVG 图标容器 -->
+          <div style="width: 48px; height: 48px; background: #EFF6FF; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--primary);">
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              width="24" 
+              height="24" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              stroke-width="2" 
+              stroke-linecap="round" 
+              stroke-linejoin="round"
+              set:html={feature.iconPath}
+            />
+          </div>
+
+          <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 12px;">{feature.title}</h3>
+          <p style="color: var(--text-sub); font-size: 15px; line-height: 1.7;">{feature.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 增加悬停时的微动效，让卡片更灵动 */
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+    border-color: #BFDBFE;
+  }
+</style>
