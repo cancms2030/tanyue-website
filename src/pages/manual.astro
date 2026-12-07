@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout title="用户手册">
+  <Navbar />
+  
+  <main style="background: #FFF; min-height: calc(100vh - 64px - 200px); padding: 80px 0;">
+    <div class="container" style="max-width: 800px;">
+      
+      <!-- 页面标题 -->
+      <div style="text-align: center; margin-bottom: 60px;">
+        <h1 style="font-size: 36px; font-weight: 700; margin-bottom: 16px; color: var(--text-main);">探阅使用手册</h1>
+        <p style="font-size: 16px; color: var(--text-sub);">
+          从零开始，只需几分钟即可建立你的极速本地资料库。
+        </p>
+      </div>
+
+      <!-- 目录导航 -->
+      <div style="background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px 32px; margin-bottom: 48px;">
+        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main);">📖 快速导航</h3>
+        <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <li><a href="#step1" style="color: var(--primary);">一、如何建立初始索引？</a></li>
+          <li><a href="#step2" style="color: var(--primary);">二、支持哪些文件格式？</a></li>
+          <li><a href="#step3" style="color: var(--primary);">三、如何更新和移动数据库？</a></li>
+          <li><a href="#step4" style="color: var(--primary);">四、搜不到内容怎么办？</a></li>
+          <li><a href="#step5" style="color: var(--primary);">五、常见问题与高级技巧</a></li>
+        </ul>
+      </div>
+
+      <!-- 手册正文 -->
+      <div class="manual-content">
+        
+        <section id="step1" style="margin-bottom: 48px;">
+          <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">一、如何建立初始索引？</h2>
+          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px;">
+            首次打开探阅时，软件会提示您添加资料库。点击中央的 <strong>“选择要搜索的文件夹”</strong> 按钮。
+          </p>
+          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px;">
+            在弹出的系统窗口中，选中您存放文档（如 Word、PDF、PPT、TXT 等）的根目录。探阅会自动扫描并在后台建立极速索引，您可以在右下角状态栏观察进度。
+          </p>
+        </section>
+
+        <section id="step2" style="margin-bottom: 48px;">
+          <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">二、支持哪些文件格式？</h2>
+          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px;">
+            目前完美支持 <strong>Word (.docx)、PPT (.pptx)、PDF、TXT 以及 Markdown (.md)</strong> 格式的纯文本提取与极速检索。
+          </p>
+          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 16px; color: #1E40AF; font-size: 14px; line-height: 1.6;">
+            💡 <strong>关于 Pro 版：</strong> 如果您有扫描版 PDF 或图片，目前免费版无法提取其中的文字。升级 Pro 版可解锁 OCR 文本识别功能，让图片里的文字也能被搜到。
+          </div>
+        </section>
+
+        <section id="step3" style="margin-bottom: 48px;">
+          <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">三、如何更新和移动数据库？</h2>
+          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px;">
+            <strong>更新索引：</strong> 如果您添加了新文档，点击右上角的“资料库管理”或搜索框右侧的“↻ 更新索引”按钮，软件会重新扫描新增的文件。
+          </p>
+          <p style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px;">
+            <strong>移动存储位置：</strong> 探阅默认将索引数据库保存在 C 盘。如果您的 C 盘空间紧张，可以点击“资料库管理” -> “更改位置”，将其迁移到 D 盘或其他大容量硬盘。
+          </p>
+        </section>
+
+        <section id="step4" style="margin-bottom: 48px;">
+          <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">四、搜不到内容怎么办？</h2>
+          <ul style="color: var(--text-sub); line-height: 1.8; margin-bottom: 12px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">如果您最近新加了文件，请点击 <strong>“更新索引”</strong> 让软件重新扫描。</li>
+            <li style="margin-bottom: 8px;">如果依然搜不到，请点击右上角“⚠️ 索引问题”面板，查看是否有加密文档、损坏文档或格式不支持的文件。</li>
+            <li style="margin-bottom: 8px;">如果是扫描版的 PDF，请参考上述关于 Pro 版 OCR 功能的说明。</li>
+          </ul>
+        </section>
+
+        <section id="step5" style="margin-bottom: 48px;">
+          <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">五、常见问题与高级技巧</h2>
+          
+          <div style="margin-bottom: 24px;">
+            <h3 style="font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">Q: 如何切换语言？</h3>
+            <p style="color: var(--text-sub); line-height: 1.8;">点击软件右上角的“EN”或“中”按钮，界面会立即在英文和中文之间无缝切换。</p>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <h3 style="font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">Q: 卸载软件会删除我的文件吗？</h3>
+            <p style="color: var(--text-sub); line-height: 1.8;">不会。探阅只读取您的文件建立索引，不会修改或删除任何原始文档。卸载软件后，如果您想彻底清理，可以手动删除安装目录下的 <code style="background: #F1F3F4; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #D93025;">tanyue.db</code> 文件（或在更改位置后产生的旧数据库文件）。</p>
+          </div>
+        </section>
+
+      </div>
+      
+      <!-- 底部互动区域 -->
+      <div style="background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 12px; padding: 32px; text-align: center; margin-top: 60px;">
+        <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--text-main);">需要更详细的帮助？</h3>
+        <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 24px;">如果没有找到您的答案，或者需要企业定制服务，请联系我们。</p>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+          <a href="/contact" class="btn">联系我们</a>
+          <a href="mailto:cancms@163.com" class="btn btn-outline">发送邮件</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
